@@ -58,6 +58,11 @@ print(sorted(licensed.commands))  # ['activate', 'deactivate', 'login', 'logout'
 | `lisaba_saas_client.store` | The session on disk: `save_session`, `load_session`, `current_session`, `usable_session`, `clear_session`, `session_path` |
 | `lisaba_saas_client.purchase` | `list_plans`, `Plan`, `PurchaseError` |
 
+The session and the licence key are kept under `~/.config/<product>/`. On
+Linux and macOS each file is created readable by its owner only (`0600`), from
+the moment it exists; Windows has no such permission bits, and the files are
+protected by the access rules of the user's profile.
+
 [docs/CLI_ACCOUNT_CONTRACT.md](docs/CLI_ACCOUNT_CONTRACT.md) is the wire
 contract, for a CLI written in another language.
 

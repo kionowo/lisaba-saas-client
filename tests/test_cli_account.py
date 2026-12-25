@@ -59,7 +59,17 @@ class TestTheLoginUrl:
         )
 
 
+#: Windows has no POSIX permission bits: os.open(..., 0o600) and chmod change
+#: nothing there, and a file under the profile is protected by the profile's
+#: access control list instead. These tests assert the bits, so they hold
+#: where the bits exist.
+POSIX_ONLY = pytest.mark.skipif(
+    os.name == "nt", reason="POSIX permission bits; Windows protects the profile by its ACL"
+)
+
+
 class TestTheSessionOnDisk:
+    @POSIX_ONLY
     def test_it_is_written_unreadable_to_anyone_else(self, monkeypatch, tmp_path):
         """0600 from the moment the file exists. Writing first and chmod-ing
         after leaves a window where a token is world-readable, and that window
@@ -653,6 +663,7 @@ class TestActivatingTheLicenceYouBought:
 
         assert seen["organisation"] == "Acme Ltd"
 
+    @POSIX_ONLY
     def test_the_file_is_unreadable_to_anyone_else(self, monkeypatch, tmp_path):
         monkeypatch.setattr("pathlib.Path.home", lambda: tmp_path)
         monkeypatch.setattr(purchase, "activate_licence", lambda *a, **k: {"plan": "p"})
