@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lisaba-saas-client"
+version = "0.1.0"
+description = "The terminal side of a product gateway: account login, session, plans and purchase for a product CLI, and the reading of the engine's refusals"
+authors = [
+  { name = "Kionowo", email = "support@lisaba.dev" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+readme = "README.md"
+# 3.12 to 3.14, each tested by the CI.
+requires-python = ">=3.12,<3.15"
+keywords = ["cli", "login", "oauth", "device-flow", "click"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Environment :: Console",
+]
+# What the code imports: third-party packages, and lisaba-envelope.
+dependencies = [
+  # The reading of a refusal, shared with the servers (import lisaba_envelope).
+  "lisaba-envelope>=0.1.0",
+  # Every call to the gateway: device and browser login, refresh, plans, buy.
+  "httpx>=0.27.0",
+  # The `account` command group a product CLI adds in one line.
+  "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=7.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/kionowo/lisaba-saas-client"
+Documentation = "https://github.com/kionowo/lisaba-saas-client#readme"
+Changelog = "https://github.com/kionowo/lisaba-saas-client/blob/main/CHANGELOG.md"
+Issues = "https://github.com/kionowo/lisaba-saas-client/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
