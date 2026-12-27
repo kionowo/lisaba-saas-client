@@ -32,7 +32,7 @@ project `lisaba-saas-client`: owner `kionowo`, repository `lisaba-saas-client`, 
    ```
 
    The `PyPI preflight` job checks the files exactly as they would be
-   uploaded: `twine check --strict`, then `scripts/check_distributions.py`.
+   uploaded: `twine check --strict`, then `scripts/check_release_files.py`.
    `Publish to PyPI` is skipped.
 4. **The upload**, once the rehearsal is green:
 
